@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { Terminal, Database, Palette, Wrench } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
 
 const skillCategories = [
   {
@@ -50,32 +51,24 @@ export default function Skills() {
   return (
     <section className="py-24 relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
+        <ScrollReveal className="text-center mb-16">
           <h2 className="font-space-grotesk text-4xl md:text-5xl font-bold mb-4">
             Technical <span className="text-gradient">Arsenal.</span>
           </h2>
           <p className="text-text-secondary text-lg">
             A comprehensive overview of my skills and tools.
           </p>
-        </motion.div>
+        </ScrollReveal>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {skillCategories.map((category, i) => (
-            <motion.div
+            <ScrollReveal
               key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ delay: i * 0.1 }}
+              delay={i * 0.1}
               className="glass-card p-8 rounded-3xl"
             >
-              <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-6">
-                <category.icon className="w-6 h-6 text-white" />
+              <div className="w-12 h-12 rounded-xl bg-foreground/5 flex items-center justify-center mb-6">
+                <category.icon className="w-6 h-6 text-foreground" />
               </div>
               <h3 className="font-space-grotesk text-xl font-bold mb-6">
                 {category.title}
@@ -102,7 +95,7 @@ export default function Skills() {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

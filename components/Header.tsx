@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { useState, useEffect } from "react";
 import { Menu, X, Download } from "lucide-react";
 import Link from "next/link";
+import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
   { name: "About", href: "#about" },
@@ -31,7 +32,7 @@ export default function Header() {
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "py-4 glass border-b border-white/5"
+          ? "py-4 glass border-b border-foreground/5"
           : "py-6 bg-transparent"
       }`}
     >
@@ -50,31 +51,37 @@ export default function Header() {
               <li key={link.name}>
                 <Link
                   href={link.href}
-                  className="text-sm font-medium text-text-secondary hover:text-white transition-colors"
+                  className="text-sm font-medium text-text-secondary hover:text-foreground transition-colors"
                 >
                   {link.name}
                 </Link>
               </li>
             ))}
           </ul>
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-all text-sm font-semibold hover-target"
-          >
-            <Download className="w-4 h-4" />
-            Resume
-          </a>
+          <div className="flex items-center gap-4">
+            <ThemeToggle />
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground/5 border border-foreground/10 hover:bg-foreground/10 transition-all text-sm font-semibold hover-target"
+            >
+              <Download className="w-4 h-4" />
+              Resume
+            </a>
+          </div>
         </nav>
 
-        {/* Mobile Toggle */}
-        <button
-          className="md:hidden text-white hover-target p-2"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X /> : <Menu />}
-        </button>
+        {/* Mobile Toggle & Theme */}
+        <div className="flex items-center gap-4 md:hidden">
+          <ThemeToggle />
+          <button
+            className="text-foreground hover-target p-2"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
@@ -83,7 +90,7 @@ export default function Header() {
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
-          className="md:hidden glass absolute top-full left-0 right-0 border-b border-white/10"
+          className="md:hidden glass absolute top-full left-0 right-0 border-b border-foreground/10"
         >
           <ul className="flex flex-col px-6 py-4 gap-4">
             {navLinks.map((link) => (
@@ -91,7 +98,7 @@ export default function Header() {
                 <Link
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block text-lg font-medium text-text-secondary hover:text-white"
+                  className="block text-lg font-medium text-text-secondary hover:text-foreground"
                 >
                   {link.name}
                 </Link>

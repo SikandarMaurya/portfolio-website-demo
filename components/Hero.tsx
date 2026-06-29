@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { ArrowRight, Download, Github, Linkedin, Twitter } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
 
 export default function Hero() {
   return (
@@ -11,12 +12,8 @@ export default function Hero() {
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 w-full z-10 grid lg:grid-cols-2 gap-12 items-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-white/10 mb-6">
+        <ScrollReveal delay={0.2}>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-foreground/10 mb-6">
             <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
             <span className="text-xs font-medium tracking-wide text-text-secondary uppercase">
               Available for work
@@ -36,7 +33,7 @@ export default function Hero() {
           <div className="flex flex-col sm:flex-row items-center gap-4">
             <a
               href="#contact"
-              className="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-background font-semibold hover:bg-gray-100 transition-colors flex items-center justify-center gap-2 hover-target group"
+              className="w-full sm:w-auto px-8 py-4 rounded-full bg-foreground text-background font-semibold hover:opacity-80 transition-opacity flex items-center justify-center gap-2 hover-target group"
             >
               Let&apos;s Talk
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -44,7 +41,7 @@ export default function Hero() {
             <a
               href="/resume.pdf"
               target="_blank"
-              className="w-full sm:w-auto px-8 py-4 rounded-full glass border border-white/10 text-white font-semibold hover:bg-white/5 transition-colors flex items-center justify-center gap-2 hover-target"
+              className="w-full sm:w-auto px-8 py-4 rounded-full glass border border-foreground/10 text-foreground font-semibold hover:bg-foreground/5 transition-colors flex items-center justify-center gap-2 hover-target"
             >
               <Download className="w-4 h-4" />
               Resume
@@ -56,18 +53,16 @@ export default function Hero() {
               <a
                 key={i}
                 href="#"
-                className="text-text-secondary hover:text-white transition-colors hover-target p-2 -ml-2"
+                className="text-text-secondary hover:text-foreground transition-colors hover-target p-2 -ml-2"
               >
                 <Icon className="w-6 h-6" />
               </a>
             ))}
           </div>
-        </motion.div>
+        </ScrollReveal>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.4 }}
+        <ScrollReveal
+          delay={0.4}
           className="relative hidden lg:block"
         >
           <div className="relative w-full aspect-square rounded-3xl glass-card overflow-hidden group">
@@ -88,7 +83,7 @@ export default function Hero() {
                 </div>
               </div>
               <div className="flex justify-center">
-                <div className="w-32 h-32 rounded-2xl glass border border-white/20 flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-500">
+                <div className="w-32 h-32 rounded-2xl glass border border-foreground/20 flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-500">
                   <span className="font-space-grotesk font-bold text-4xl text-gradient">
                     UI/UX
                   </span>
@@ -104,7 +99,7 @@ export default function Hero() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </ScrollReveal>
       </div>
     </section>
   );

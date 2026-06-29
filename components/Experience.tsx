@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
 import { Briefcase } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
 
 const experiences = [
   {
@@ -30,28 +30,20 @@ export default function Experience() {
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-6 md:px-12 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
+        <ScrollReveal className="text-center mb-16">
           <h2 className="font-space-grotesk text-4xl md:text-5xl font-bold mb-4">
             Professional <span className="text-gradient">Experience.</span>
           </h2>
           <p className="text-text-secondary text-lg">
             My journey through the tech industry.
           </p>
-        </motion.div>
+        </ScrollReveal>
 
-        <div className="relative border-l border-white/10 ml-6 md:ml-0 md:pl-0">
+        <div className="relative border-l border-foreground/10 ml-6 md:ml-0 md:pl-0">
           {experiences.map((exp, i) => (
-            <motion.div
+            <ScrollReveal
               key={i}
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ delay: i * 0.2 }}
+              delay={i * 0.2}
               className="mb-12 relative pl-8 md:pl-0"
             >
               <div className="md:grid md:grid-cols-5 items-center gap-8 group">
@@ -83,7 +75,7 @@ export default function Experience() {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

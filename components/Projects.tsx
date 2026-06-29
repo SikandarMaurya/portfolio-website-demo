@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { ExternalLink, Github } from "lucide-react";
 import Image from "next/image";
+import ScrollReveal from "./ScrollReveal";
 
 const categories = ["All", "Frontend", "Fullstack", "Design"];
 
@@ -64,11 +65,7 @@ export default function Projects() {
     <section id="projects" className="py-24 relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+          <ScrollReveal>
             <h2 className="font-space-grotesk text-4xl md:text-5xl font-bold mb-4">
               Featured <span className="text-gradient">Work.</span>
             </h2>
@@ -76,14 +73,9 @@ export default function Projects() {
               A selection of my recent projects, showcasing my expertise in
               frontend development and UI design.
             </p>
-          </motion.div>
+          </ScrollReveal>
 
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-wrap gap-2"
-          >
+          <ScrollReveal delay={0.2} className="flex flex-wrap gap-2">
             {categories.map((category) => (
               <button
                 key={category}
@@ -91,13 +83,13 @@ export default function Projects() {
                 className={`px-5 py-2 rounded-full text-sm font-medium transition-all hover-target ${
                   activeCategory === category
                     ? "bg-primary text-white"
-                    : "glass border border-white/10 text-text-secondary hover:text-white"
+                    : "glass border border-foreground/10 text-text-secondary hover:text-foreground"
                 }`}
               >
                 {category}
               </button>
             ))}
-          </motion.div>
+          </ScrollReveal>
         </div>
 
         <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -146,7 +138,7 @@ export default function Projects() {
                     {project.tech.map((t) => (
                       <span
                         key={t}
-                        className="px-3 py-1 rounded-full glass border border-white/5 text-xs text-text-secondary"
+                        className="px-3 py-1 rounded-full glass border border-foreground/5 text-xs text-text-secondary"
                       >
                         {t}
                       </span>

@@ -1,8 +1,8 @@
 "use client";
 
-import { motion } from "motion/react";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { useState } from "react";
+import ScrollReveal from "./ScrollReveal";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -26,27 +26,17 @@ export default function Contact() {
   return (
     <section id="contact" className="py-24 relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
+        <ScrollReveal className="text-center mb-16">
           <h2 className="font-space-grotesk text-4xl md:text-5xl font-bold mb-4">
             Let&apos;s work <span className="text-gradient">together.</span>
           </h2>
           <p className="text-text-secondary text-lg">
             Have a project in mind? Let&apos;s discuss it.
           </p>
-        </motion.div>
+        </ScrollReveal>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="space-y-8"
-          >
+          <ScrollReveal className="space-y-8">
             <div className="glass-card p-8 rounded-3xl flex items-start gap-6">
               <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
                 <Mail className="w-5 h-5" />
@@ -102,13 +92,9 @@ export default function Contact() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </ScrollReveal>
 
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
+          <ScrollReveal delay={0.2}>
             <form
               onSubmit={handleSubmit}
               className="glass-card p-8 md:p-10 rounded-3xl flex flex-col gap-6"
@@ -129,7 +115,7 @@ export default function Contact() {
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
-                    className="w-full bg-surface/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors"
+                    className="w-full bg-surface/50 border border-foreground/10 rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors"
                     placeholder="John Doe"
                   />
                 </div>
@@ -148,7 +134,7 @@ export default function Contact() {
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
                     }
-                    className="w-full bg-surface/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors"
+                    className="w-full bg-surface/50 border border-foreground/10 rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors"
                     placeholder="john@example.com"
                   />
                 </div>
@@ -169,7 +155,7 @@ export default function Contact() {
                   onChange={(e) =>
                     setFormData({ ...formData, message: e.target.value })
                   }
-                  className="w-full bg-surface/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors resize-none"
+                  className="w-full bg-surface/50 border border-foreground/10 rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors resize-none"
                   placeholder="Tell me about your project..."
                 />
               </div>
@@ -190,7 +176,7 @@ export default function Contact() {
                 )}
               </button>
             </form>
-          </motion.div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

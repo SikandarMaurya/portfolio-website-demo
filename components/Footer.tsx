@@ -4,7 +4,7 @@ import { Github, Linkedin, Twitter, Dribbble } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/5 pt-16 pb-8 overflow-hidden">
+    <footer className="relative border-t border-foreground/5 pt-16 pb-8 overflow-hidden">
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
@@ -22,7 +22,7 @@ export default function Footer() {
                 <a
                   key={i}
                   href="#"
-                  className="w-10 h-10 rounded-full glass flex items-center justify-center text-text-secondary hover:text-white hover:bg-white/10 transition-all hover-target"
+                  className="w-10 h-10 rounded-full glass flex items-center justify-center text-text-secondary hover:text-foreground hover:bg-foreground/10 transition-all hover-target"
                 >
                   <Icon className="w-4 h-4" />
                 </a>
@@ -67,7 +67,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-white/5 text-sm text-text-secondary">
+        <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-foreground/5 text-sm text-text-secondary">
           <p>
             © {new Date().getFullYear()} Premium Portfolio. All rights reserved.
           </p>
