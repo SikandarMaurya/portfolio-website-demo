@@ -62,7 +62,7 @@ export default function Projects() {
   );
 
   return (
-    <section id="projects" className="py-24 relative">
+    <section id="projects" className="py-16 md:py-24 relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <ScrollReveal>

@@ -20,7 +20,7 @@ export default function Hero() {
             </span>
           </div>
 
-          <h1 className="font-space-grotesk text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.1] tracking-tighter mb-6">
+          <h1 className="font-space-grotesk text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.1] tracking-tighter mb-6">
             Building digital <br />
             <span className="text-gradient">experiences.</span>
           </h1>

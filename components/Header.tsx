@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { useState, useEffect } from "react";
 import { Menu, X, Download } from "lucide-react";
 import Link from "next/link";
@@ -85,37 +85,39 @@ export default function Header() {
       </div>
 
       {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          exit={{ opacity: 0, height: 0 }}
-          className="md:hidden glass absolute top-full left-0 right-0 border-b border-foreground/10"
-        >
-          <ul className="flex flex-col px-6 py-4 gap-4">
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <Link
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block text-lg font-medium text-text-secondary hover:text-foreground"
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden glass absolute top-full left-0 right-0 border-b border-foreground/10 overflow-hidden"
+          >
+            <ul className="flex flex-col px-6 py-4 gap-4">
+              {navLinks.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block text-lg font-medium text-text-secondary hover:text-foreground"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <a
+                  href="/resume.pdf"
+                  className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-primary text-white font-semibold mt-4"
                 >
-                  {link.name}
-                </Link>
+                  <Download className="w-5 h-5" />
+                  Download Resume
+                </a>
               </li>
-            ))}
-            <li>
-              <a
-                href="/resume.pdf"
-                className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-primary text-white font-semibold mt-4"
-              >
-                <Download className="w-5 h-5" />
-                Download Resume
-              </a>
-            </li>
-          </ul>
-        </motion.div>
-      )}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 }

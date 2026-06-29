@@ -4,7 +4,7 @@ import { Github, Linkedin, Twitter, Dribbble } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-foreground/5 pt-16 pb-8 overflow-hidden">
+    <footer className="relative border-t border-foreground/5 pt-16 md:pt-24 pb-8 overflow-hidden">
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
@@ -72,7 +72,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Premium Portfolio. All rights reserved.
           </p>
           <p className="mt-2 md:mt-0">
-            Designed with <span className="text-primary">♥</span> in Next.js
+            Designed with <span className="text-primary">♥</span> By Sikanadar Maurya
           </p>
         </div>
       </div>

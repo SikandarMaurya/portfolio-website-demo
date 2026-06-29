@@ -23,7 +23,7 @@ const services = [
 
 export default function About() {
   return (
-    <section id="about" className="py-24 relative">
+    <section id="about" className="py-16 md:py-24 relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <ScrollReveal className="mb-16">
           <h2 className="font-space-grotesk text-4xl md:text-5xl font-bold mb-4">
