@@ -1,0 +1,6 @@
+{
+  "name": "Premium Portfolio",
+  "description": "A world-class, awwwards-winning personal portfolio website.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
