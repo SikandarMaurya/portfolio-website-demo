@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Space_Grotesk, Poppins } from "next/font/google";
 import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
+import { LanguageProvider } from "@/components/LanguageContext";
+import BackToTop from "@/components/BackToTop";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -57,9 +59,12 @@ export default function RootLayout({
         className="font-poppins bg-background text-foreground selection:bg-primary selection:text-white overflow-x-hidden"
         suppressHydrationWarning
       >
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
+        <LanguageProvider>
+          <ThemeProvider>
+            {children}
+            <BackToTop />
+          </ThemeProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

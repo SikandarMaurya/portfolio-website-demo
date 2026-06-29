@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ExternalLink, Github } from "lucide-react";
 import Image from "next/image";
 import ScrollReveal from "./ScrollReveal";
+import Tilt from "react-parallax-tilt";
 
 const categories = ["All", "Frontend", "Fullstack", "Design"];
 
@@ -102,49 +103,57 @@ export default function Projects() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.4 }}
-                className="group glass-card rounded-3xl overflow-hidden"
+                className="group glass-card rounded-3xl overflow-hidden h-full flex flex-col"
               >
-                <div className="relative aspect-video overflow-hidden">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    referrerPolicy="no-referrer"
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
-                    <a
-                      href="#"
-                      className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white hover:scale-110 transition-transform hover-target"
-                    >
-                      <ExternalLink className="w-5 h-5" />
-                    </a>
-                    <a
-                      href="#"
-                      className="w-12 h-12 rounded-full bg-surface/80 flex items-center justify-center text-white hover:scale-110 transition-transform hover-target backdrop-blur-md"
-                    >
-                      <Github className="w-5 h-5" />
-                    </a>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <div className="text-xs font-semibold tracking-wider text-primary uppercase mb-2">
-                    {project.category}
-                  </div>
-                  <h3 className="font-space-grotesk text-xl font-bold mb-4 group-hover:text-primary transition-colors">
-                    {project.title}
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="px-3 py-1 rounded-full glass border border-foreground/5 text-xs text-text-secondary"
+                <Tilt
+                  tiltMaxAngleX={5}
+                  tiltMaxAngleY={5}
+                  scale={1.02}
+                  transitionSpeed={2500}
+                  className="h-full flex flex-col"
+                >
+                  <div className="relative aspect-video overflow-hidden shrink-0">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      referrerPolicy="no-referrer"
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+                      <a
+                        href="#"
+                        className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white hover:scale-110 transition-transform hover-target"
                       >
-                        {t}
-                      </span>
-                    ))}
+                        <ExternalLink className="w-5 h-5" />
+                      </a>
+                      <a
+                        href="#"
+                        className="w-12 h-12 rounded-full bg-surface/80 flex items-center justify-center text-white hover:scale-110 transition-transform hover-target backdrop-blur-md"
+                      >
+                        <Github className="w-5 h-5" />
+                      </a>
+                    </div>
                   </div>
-                </div>
+                  <div className="p-6 flex-1 flex flex-col">
+                    <div className="text-xs font-semibold tracking-wider text-primary uppercase mb-2">
+                      {project.category}
+                    </div>
+                    <h3 className="font-space-grotesk text-xl font-bold mb-4 group-hover:text-primary transition-colors">
+                      {project.title}
+                    </h3>
+                    <div className="flex flex-wrap gap-2 mt-auto">
+                      {project.tech.map((t) => (
+                        <span
+                          key={t}
+                          className="px-3 py-1 rounded-full glass border border-foreground/5 text-xs text-text-secondary"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </Tilt>
               </motion.div>
             ))}
           </AnimatePresence>

@@ -3,8 +3,11 @@
 import { motion } from "motion/react";
 import { ArrowRight, Download, Github, Linkedin, Twitter } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
+import { useLanguage } from "./LanguageContext";
 
 export default function Hero() {
+  const { t } = useLanguage();
+
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-24 pb-12 overflow-hidden">
       {/* Background shapes */}
@@ -16,18 +19,17 @@ export default function Hero() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-foreground/10 mb-6">
             <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
             <span className="text-xs font-medium tracking-wide text-text-secondary uppercase">
-              Available for work
+              {t("hero.available")}
             </span>
           </div>
 
           <h1 className="font-space-grotesk text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.1] tracking-tighter mb-6">
-            Building digital <br />
-            <span className="text-gradient">experiences.</span>
+            {t("hero.building")} <br />
+            <span className="text-gradient">{t("hero.experiences")}</span>
           </h1>
 
           <p className="text-lg md:text-xl text-text-secondary mb-10 max-w-lg leading-relaxed">
-            Senior Frontend Engineer & UI/UX Designer specializing in building
-            exceptional, high-quality websites and applications.
+            {t("hero.desc")}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -35,7 +37,7 @@ export default function Hero() {
               href="#contact"
               className="w-full sm:w-auto px-8 py-4 rounded-full bg-foreground text-background font-semibold hover:opacity-80 transition-opacity flex items-center justify-center gap-2 hover-target group"
             >
-              Let&apos;s Talk
+              {t("hero.talk")}
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>
             <a
@@ -44,7 +46,7 @@ export default function Hero() {
               className="w-full sm:w-auto px-8 py-4 rounded-full glass border border-foreground/10 text-foreground font-semibold hover:bg-foreground/5 transition-colors flex items-center justify-center gap-2 hover-target"
             >
               <Download className="w-4 h-4" />
-              Resume
+              {t("nav.resume")}
             </a>
           </div>
 

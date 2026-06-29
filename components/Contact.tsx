@@ -2,23 +2,37 @@
 
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
 import ScrollReveal from "./ScrollReveal";
 
+const contactSchema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Invalid email address"),
+  message: z.string().min(10, "Message must be at least 10 characters"),
+});
+
+type ContactFormValues = z.infer<typeof contactSchema>;
+
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
   const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<ContactFormValues>({
+    resolver: zodResolver(contactSchema),
+  });
+
+  const onSubmit = (data: ContactFormValues) => {
     setStatus("loading");
     // Simulate API call
     setTimeout(() => {
       setStatus("success");
-      setFormData({ name: "", email: "", message: "" });
+      reset();
       setTimeout(() => setStatus("idle"), 3000);
     }, 1500);
   };
@@ -36,8 +50,8 @@ export default function Contact() {
         </ScrollReveal>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          <ScrollReveal className="space-y-8">
-            <div className="glass-card p-8 rounded-3xl flex items-start gap-6">
+          <ScrollReveal className="space-y-6 md:space-y-8">
+            <div className="glass-card p-6 md:p-8 rounded-3xl flex items-start gap-6">
               <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
                 <Mail className="w-5 h-5" />
               </div>
@@ -50,14 +64,14 @@ export default function Contact() {
                 </p>
                 <a
                   href="mailto:mauryamonti9984@gmail.com"
-                  className="text-primary font-medium hover:underline hover-target"
+                  className="text-primary font-medium hover:underline hover-target break-all"
                 >
                   mauryamonti9984@gmail.com
                 </a>
               </div>
             </div>
 
-            <div className="glass-card p-8 rounded-3xl flex items-start gap-6">
+            <div className="glass-card p-6 md:p-8 rounded-3xl flex items-start gap-6">
               <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center text-accent shrink-0">
                 <MapPin className="w-5 h-5" />
               </div>
@@ -73,7 +87,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="glass-card p-8 rounded-3xl flex items-start gap-6">
+            <div className="glass-card p-6 md:p-8 rounded-3xl flex items-start gap-6">
               <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
                 <Phone className="w-5 h-5" />
               </div>
@@ -86,7 +100,7 @@ export default function Contact() {
                 </p>
                 <a
                   href="tel:+917706868545"
-                  className="text-primary font-medium hover:underline hover-target"
+                  className="text-primary font-medium hover:underline hover-target whitespace-nowrap"
                 >
                   +91 77068 68545
                 </a>
@@ -94,12 +108,12 @@ export default function Contact() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal delay={0.2}>
+          <ScrollReveal delay={0.2} className="w-full">
             <form
-              onSubmit={handleSubmit}
-              className="glass-card p-8 md:p-10 rounded-3xl flex flex-col gap-6"
+              onSubmit={handleSubmit(onSubmit)}
+              className="glass-card p-6 sm:p-8 md:p-10 rounded-3xl flex flex-col gap-6 w-full"
             >
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label
                     htmlFor="name"
@@ -110,14 +124,17 @@ export default function Contact() {
                   <input
                     type="text"
                     id="name"
-                    required
-                    value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                    className="w-full bg-surface/50 border border-foreground/10 rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors"
+                    {...register("name")}
+                    className={`w-full bg-surface/50 border ${
+                      errors.name ? "border-red-500" : "border-foreground/10"
+                    } rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors`}
                     placeholder="John Doe"
                   />
+                  {errors.name && (
+                    <p className="text-red-500 text-xs mt-1">
+                      {errors.name.message}
+                    </p>
+                  )}
                 </div>
                 <div className="space-y-2">
                   <label
@@ -129,14 +146,17 @@ export default function Contact() {
                   <input
                     type="email"
                     id="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                    className="w-full bg-surface/50 border border-foreground/10 rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors"
+                    {...register("email")}
+                    className={`w-full bg-surface/50 border ${
+                      errors.email ? "border-red-500" : "border-foreground/10"
+                    } rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors`}
                     placeholder="john@example.com"
                   />
+                  {errors.email && (
+                    <p className="text-red-500 text-xs mt-1">
+                      {errors.email.message}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -149,21 +169,24 @@ export default function Contact() {
                 </label>
                 <textarea
                   id="message"
-                  required
                   rows={5}
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  className="w-full bg-surface/50 border border-foreground/10 rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors resize-none"
+                  {...register("message")}
+                  className={`w-full bg-surface/50 border ${
+                    errors.message ? "border-red-500" : "border-foreground/10"
+                  } rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors resize-none`}
                   placeholder="Tell me about your project..."
                 />
+                {errors.message && (
+                  <p className="text-red-500 text-xs mt-1">
+                    {errors.message.message}
+                  </p>
+                )}
               </div>
 
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="w-full py-4 rounded-xl bg-primary text-white font-semibold flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors disabled:opacity-70 hover-target"
+                className="w-full py-4 rounded-xl bg-primary text-white font-semibold flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors disabled:opacity-70 hover-target mt-2"
               >
                 {status === "loading" ? (
                   <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

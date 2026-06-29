@@ -5,6 +5,8 @@ import { useState, useEffect } from "react";
 import { Menu, X, Download } from "lucide-react";
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
+import LanguageToggle from "./LanguageToggle";
+import { useLanguage } from "./LanguageContext";
 
 const navLinks = [
   { name: "About", href: "#about" },
@@ -16,6 +18,7 @@ const navLinks = [
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -53,12 +56,13 @@ export default function Header() {
                   href={link.href}
                   className="text-sm font-medium text-text-secondary hover:text-foreground transition-colors"
                 >
-                  {link.name}
+                  {t(`nav.${link.name.toLowerCase()}`)}
                 </Link>
               </li>
             ))}
           </ul>
           <div className="flex items-center gap-4">
+            <LanguageToggle />
             <ThemeToggle />
             <a
               href="/resume.pdf"
@@ -67,13 +71,14 @@ export default function Header() {
               className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground/5 border border-foreground/10 hover:bg-foreground/10 transition-all text-sm font-semibold hover-target"
             >
               <Download className="w-4 h-4" />
-              Resume
+              {t("nav.resume")}
             </a>
           </div>
         </nav>
 
-        {/* Mobile Toggle & Theme */}
-        <div className="flex items-center gap-4 md:hidden">
+        {/* Mobile Toggle & Theme & Lang */}
+        <div className="flex items-center gap-3 md:hidden">
+          <LanguageToggle />
           <ThemeToggle />
           <button
             className="text-foreground hover-target p-2"
@@ -101,7 +106,7 @@ export default function Header() {
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="block text-lg font-medium text-text-secondary hover:text-foreground"
                   >
-                    {link.name}
+                    {t(`nav.${link.name.toLowerCase()}`)}
                   </Link>
                 </li>
               ))}
@@ -111,7 +116,7 @@ export default function Header() {
                   className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-primary text-white font-semibold mt-4"
                 >
                   <Download className="w-5 h-5" />
-                  Download Resume
+                  {t("nav.resume")}
                 </a>
               </li>
             </ul>
